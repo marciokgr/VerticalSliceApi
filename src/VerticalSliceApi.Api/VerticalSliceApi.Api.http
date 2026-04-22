@@ -1,0 +1,38 @@
+@VerticalSliceApi.Api_HostAddress = http://localhost:5000
+
+### Listar produtos (paginado)
+GET {{VerticalSliceApi.Api_HostAddress}}/api/products?page=1&pageSize=20
+Accept: application/json
+
+### Buscar produtos por termo
+GET {{VerticalSliceApi.Api_HostAddress}}/api/products?search=mouse
+Accept: application/json
+
+### Obter produto por id
+GET {{VerticalSliceApi.Api_HostAddress}}/api/products/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Criar produto
+POST {{VerticalSliceApi.Api_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Headset Gamer",
+  "description": "Headset 7.1 surround",
+  "price": 450.00,
+  "stockQuantity": 15
+}
+
+### Atualizar produto
+PUT {{VerticalSliceApi.Api_HostAddress}}/api/products/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "name": "Headset Gamer Pro",
+  "description": "Headset 7.1 surround com microfone destac\u00e1vel",
+  "price": 550.00,
+  "stockQuantity": 20
+}
+
+### Remover produto
+DELETE {{VerticalSliceApi.Api_HostAddress}}/api/products/00000000-0000-0000-0000-000000000000
